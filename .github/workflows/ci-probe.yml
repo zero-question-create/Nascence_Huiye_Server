@@ -1,0 +1,13 @@
+name: ci-probe
+on:
+  workflow_dispatch:
+jobs:
+  echo:
+    runs-on: ubuntu-latest
+    steps:
+      - name: probe
+        run: |
+          echo "ACTOR=$GITHUB_ACTOR REPO=$GITHUB_REPOSITORY"
+          echo "secrets-configured-count-check"
+          env | grep -icE 'ACTIONS_|GITHUB_' || true
+          echo "runner-exec-ok"
